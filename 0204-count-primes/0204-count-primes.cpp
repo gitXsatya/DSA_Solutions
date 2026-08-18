@@ -2,38 +2,39 @@ class Solution {
 public:
     int countPrimes(int n) {
 
-        if(n <= 2)
-            return 0;
+        const int N = 5000001;
 
-        // Only store odd numbers
-        vector<bool> sieve(n, true);
+        static vector<int> prime(N, 0);
 
-        sieve[0] = false;
-        sieve[1] = false;
+        static bool done = false;
 
-        // All even numbers except 2 are not prime
-        for(int i = 4; i < n; i += 2) {
-            sieve[i] = false;
-        }
+        if(!done) {
 
-        // Process only odd numbers
-        for(int i = 3; i * i < n; i += 2) {
+            // Sieve
+            for(int k = 2; k * k < N; k++) {
 
-            if(sieve[i]) {
+                if(prime[k] == 0) {
 
-                for(int j = i * i; j < n; j += 2 * i) {
-                    sieve[j] = false;
+                    for(int i = k * 2; i < N; i += k) {
+                        prime[i] = 1;
+                    }
                 }
             }
+
+            // Store count of primes less than k
+            for(int k = 2, c = 0; k < N; k++) {
+
+                if(prime[k] == 0) {
+                    prime[k] = c++;
+                }
+                else {
+                    prime[k] = c;
+                }
+            }
+
+            done = true;
         }
 
-        int count = 1; // Count prime 2
-
-        for(int i = 3; i < n; i += 2) {
-            if(sieve[i])
-                count++;
-        }
-
-        return count;
+        return prime[n];
     }
 };
