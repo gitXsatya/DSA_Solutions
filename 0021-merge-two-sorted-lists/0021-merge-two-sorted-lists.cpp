@@ -1,30 +1,29 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+
         ListNode* NewNode = new ListNode(-31);
         ListNode* tempC = NewNode;
-        ListNode* tempA = list1;
-        ListNode* tempB = list2;
-        if(list1==NULL && list2==NULL) return NULL;
-        while(tempA!=NULL && tempB!=NULL){
-            if(tempA->val<=tempB->val){
-                tempC->next = tempA;
-                tempA = tempA->next;
-                tempC = tempC->next;
-            }
-            else if(tempA->val>=tempB->val){
-                tempC->next = tempB;
-                tempB = tempB->next;
-                tempC = tempC->next;
-            }    
 
+        while(list1 != NULL && list2 != NULL) {
+
+            if(list1->val <= list2->val) {
+                tempC->next = list1;
+                list1 = list1->next;
+            }
+            else {
+                tempC->next = list2;
+                list2 = list2->next;
+            }
+
+            tempC = tempC->next;
         }
-        if(tempA==NULL){
-                tempC->next=tempB;
-            }
-            if(tempB==NULL){
-                tempC->next=tempA;
-            }
+
+        if(list1 == NULL)
+            tempC->next = list2;
+        else
+            tempC->next = list1;
+
         return NewNode->next;
     }
 };
