@@ -1,10 +1,10 @@
 class Solution {
 public:
     string predictPartyVictory(string s) {
-        if(s.length()==1){
-            if(s[0]=='D') return "Dire";
-            else return "Radiant";
-        }
+        // if(s.length()==1){
+        //     if(s[0]=='D') return "Dire";
+        //     else return "Radiant";
+        // }
         queue <int> q;
         queue <int> d;
         queue <int> r;
@@ -13,7 +13,7 @@ public:
             if(s[i]=='R')r.push(i);
             else d.push(i);
         }
-        while(s.size()>1){
+        while(s.size()>0){
             if(s[q.front()]=='X') q.pop();
             else if(s[q.front()]=='R'){
                 if(d.size()==0) return "Radiant";
