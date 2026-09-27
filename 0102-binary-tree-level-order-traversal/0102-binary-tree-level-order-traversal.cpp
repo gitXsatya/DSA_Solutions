@@ -4,28 +4,20 @@ public:
         if(root==NULL) return 0;
         return 1+max(levels(root->left),levels(root->right));
     }
-    void traversal(TreeNode* root,int levels,int k, vector <int> &v){
+    void Lorder(TreeNode* root,vector<vector<int>> &ans,int level){
         if(root==NULL) return;
-        if(k==levels){
-            v.push_back(root->val);
-            return;
-        }
-        traversal(root->left,levels,k+1,v);
-        traversal(root->right,levels,k+1,v);
-
-    }
-    void Lorder(TreeNode* root,vector<vector<int>> &ans){
-        int n = levels(root);
-        for(int i=1;i<=n;i++){
-            vector <int> v;
-            traversal(root,i,1,v);
-            ans.push_back(v);
-        }
-        return;
+        ans[level].push_back(root->val);
+        Lorder(root->left,ans,level+1);
+        Lorder(root->right,ans,level+1);
     }
     vector<vector<int>> levelOrder(TreeNode* root) {
+        int  n = levels(root);
         vector<vector<int>> ans;
-        Lorder(root,ans);
+       for(int i=0;i<n;i++){
+        vector<int> v;
+        ans.push_back(v);
+       }
+       Lorder(root,ans,0);
         return ans;
     }
 };
