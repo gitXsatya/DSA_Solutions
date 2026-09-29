@@ -9,7 +9,6 @@ public:
         return root;
     }
     TreeNode* sortedArrayToBST(vector<int>& nums) {
-        int n = nums.size();
-        return maketree(nums,0,n-1);
+        return maketree(nums,0,nums.size()-1);
     }
 };
