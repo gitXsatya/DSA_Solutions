@@ -5,11 +5,8 @@ public:
             v.push_back(root->val);
             targetSum-=(root->val);
             if(root->left==NULL && root->right==NULL){
-                if(targetSum==0){
-                    ans.push_back(v);
-                    return;
-                }
-                
+                if(targetSum==0)ans.push_back(v);
+                return;   
             }
         sumtraverse(root->left,v,ans,targetSum);
         sumtraverse(root->right,v,ans,targetSum);
