@@ -1,15 +1,15 @@
 class Solution {
 public:
     vector<int> maxDepthAfterSplit(string seq) {
-        stack <char> st;
-        vector <int> ans;
-        for(int i=0;i<seq.size();i++){
+         vector <int> ans;
+        int depth = 0;
+        for(int i=0;i<seq.length();i++){
             if(seq[i]=='('){
-                st.push(seq[i]);
-                ans.push_back(st.size()%2);
+                depth++;
+                ans.push_back(depth%2);
             }else{
-                ans.push_back(st.size()%2);
-                if(st.size()>0)st.pop();
+               ans.push_back(depth%2);
+                depth--;
             }
         }
         return ans;
