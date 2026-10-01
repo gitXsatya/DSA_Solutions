@@ -16,12 +16,8 @@ public:
         unordered_set <int> s;
         for(int i=0;i<nums.size();i++){
             s.insert(nums[i]);
-        }
-        for(int i=0;i<nums.size();i++){
             s.insert(reve(nums[i]));
         }
         return s.size();
-
-
     }
 };
