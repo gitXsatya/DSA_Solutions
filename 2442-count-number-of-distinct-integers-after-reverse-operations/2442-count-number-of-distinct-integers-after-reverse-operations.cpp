@@ -12,9 +12,9 @@ public:
         
     int countDistinctIntegers(vector<int>& nums) {
         unordered_set <int> s;
-        for(int ele : nums){
-            s.insert(ele);
-            s.insert(reve(ele));
+        for(int i=0;i<nums.size();i++){
+            s.insert(nums[i]);
+            s.insert(reve(nums[i]));
         }
         return s.size();
     }
