@@ -1,7 +1,6 @@
 class Solution {
 public:
     int reve(int n){
-        int dummy=n;
         int res = 0;
         while(n>0){
             int ld=n%10;
@@ -12,11 +11,10 @@ public:
     }
         
     int countDistinctIntegers(vector<int>& nums) {
-        int count =0;
         unordered_set <int> s;
-        for(int i=0;i<nums.size();i++){
-            s.insert(nums[i]);
-            s.insert(reve(nums[i]));
+        for(int ele : nums){
+            s.insert(ele);
+            s.insert(reve(ele));
         }
         return s.size();
     }
