@@ -1,22 +1,24 @@
 class Solution {
 public:
     int longestValidParentheses(string s) {
-       int res = 0;
-        vector<int> stack = {-1};
-        
-        for (int i = 0; i < s.size(); i++) {
-            if (s[i] == '(')
-                stack.push_back(i);
-            else {
-                stack.pop_back();
-                
-                if (stack.empty())
-                    stack.push_back(i);
-                else
-                    res = max(res, i - stack.back());
-            }
+        int n = s.length();
+        int open = 0 , close = 0;
+        int res = 0;
+        for(int i=0;i<n;i++){
+            if(s[i]=='(') open++;
+            else close++;
+            if(open==close) res=max(res,open+close);
+            else if(close>open) open=close=0;
+            else continue;
         }
-        
+        open=close=0;
+        for(int i=n-1;i>=0;i--){
+            if(s[i]=='(') open++;
+            else close++;
+            if(open==close) res=max(res,open+close);
+            else if(close<open) open=close=0;
+            else continue;
+        }
         return res;
     }
 };
