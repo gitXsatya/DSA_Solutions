@@ -1,19 +1,22 @@
 class Solution {
 public:
     bool checkValidString(string s) {
-        int n = s.length();
-        int open = 0;
-        int close = 0;
-        for(int i=0;i<n;i++){
-            if(s[i]=='(' || s[i]=='*') open++;
-            else open--;
-            if(open<0) return false;
+        stack <int> st1,st2;
+        for(int i=0;i<s.length();i++){
+            if(s[i]=='(') st1.push(i);
+            else if(s[i]=='*')st2.push(i);
+            else
+            {
+                if(!st1.empty())st1.pop();
+                else if(!st2.empty())st2.pop();
+                else return false;   
+            }
         }
-        for(int i=n-1;i>=0;i--){
-            if(s[i]==')' || s[i]=='*') close++;
-            else close--;
-            if(close<0) return false;
+        while(!st1.empty() && !st2.empty()){
+            if(st1.top()>st2.top()) return false;
+                st1.pop();
+                st2.pop();       
         }
-        return true;
+        return (st1.empty());
     }
 };
