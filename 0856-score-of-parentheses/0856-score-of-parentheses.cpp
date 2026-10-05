@@ -1,14 +1,17 @@
 class Solution {
 public:
     int scoreOfParentheses(string s) {
-        int open = 0,close=0;
-        for(int i = 0; i < s.length(); i++) {
-            if(s[i] == '(')open++;
+        int depth = 0, score = 0;
+        for (int i = 0; i < s.length(); i++) {
+            if (s[i] == '(')
+                depth++;
             else {
-                open--;
-                if(s[i-1] == '(')close += pow(2, open);
+                depth--;
+                if (s[i - 1] == '(') {
+                   score += (1 << depth);
+                }
             }
         }
-        return close;
+        return score;
     }
 };
