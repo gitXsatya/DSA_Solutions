@@ -1,13 +1,16 @@
 class Solution {
 public:
-    int func(vector<int> &arr,int i,vector <int> &dp){
-        if(i==arr.size()-1) return arr[i];
-        if(i==arr.size()-2) return max(arr[i],arr[i+1]);
-        if(dp[i]!=-1) return dp[i];
-        return dp[i]=max(arr[i]+func(arr,i+2,dp),0+func(arr,i+1,dp));
+    int func(vector<int>& arr,vector <int> &dp,int i){
+        int n = arr.size();
+        dp[n]=0;
+        dp[n-1]=arr[n-1];
+        for(int i=n-2;i>=0;i--){
+            dp[i]=max(0+dp[i+1],arr[i]+dp[i+2]);
+        }
+        return dp[0];
     }
     int rob(vector<int>& nums) {
-        vector <int> dp(nums.size()+1,-1);
-        return func(nums,0,dp);
+       vector <int> dp(nums.size()+1);
+       return func(nums,dp,0); 
     }
 };
