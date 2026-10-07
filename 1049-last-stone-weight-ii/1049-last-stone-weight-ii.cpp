@@ -8,7 +8,7 @@ public:
                 else dp[i][j] = dp[i-1][j];
             }
         }
-        for(int i = 0; i <= sum/2; i++)if(dp[dp.size()-1][i])ans.push_back(i);     
+        for(int i = 0; i <= sum; i++)if(dp[dp.size()-1][i])ans.push_back(i);     
     }
     int lastStoneWeightII(vector<int>& stones) {
         int sum = 0;
@@ -17,7 +17,7 @@ public:
         vector<int> ans;
         subsetsum(stones, sum, dp, ans);
         int mn = INT_MAX;
-        for(int x : ans)mn = min(mn, sum - 2*x);
+        for(int x : ans)mn = min(mn, abs(sum - 2*x));
         return mn;
     }
 };
