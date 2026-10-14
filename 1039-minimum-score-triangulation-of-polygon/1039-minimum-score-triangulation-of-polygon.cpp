@@ -1,6 +1,6 @@
 class Solution {
 public:
-    int dp[101][51];
+    int dp[51][51];
     int solve(vector<int>& values,int i,int j){
         if(j-i<2)return 0;
         if(dp[i][j]!=-1) return dp[i][j];
