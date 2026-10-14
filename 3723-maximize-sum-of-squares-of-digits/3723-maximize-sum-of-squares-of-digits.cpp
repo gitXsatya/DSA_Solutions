@@ -2,9 +2,8 @@ class Solution {
 public:
     string maxSumOfSquares(int num, int sum) {
         if(sum>num*9) return "";
-        int nines=sum/9;
+        int nines=sum/9,remain=sum%9;
         string ans(nines,'9');
-        int remain=sum%9;
         if(remain>0)ans.push_back(remain+'0');
         ans.append(num-ans.length(),'0');
         return ans;
