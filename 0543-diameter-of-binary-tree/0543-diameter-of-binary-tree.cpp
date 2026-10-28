@@ -1,19 +1,16 @@
 class Solution {
 public:
-    int levels(TreeNode* root){
+    int solve(TreeNode* root,int &res){
         if(root==NULL) return 0;
-        return 1+max(levels(root->left),levels(root->right));
-    }
-    void helper(TreeNode* root, int &maxDia){
-        if(root==NULL) return;
-        int dia = levels(root->left)+levels(root->right);
-        maxDia=max(maxDia,dia);
-        helper(root->left,maxDia);
-        helper(root->right,maxDia);
+        int left = solve(root->left,res);
+        int right = solve(root->right,res);
+        int temp = max(left,right)+1;
+        res = max(res,1+left+right);
+        return temp;
     }
     int diameterOfBinaryTree(TreeNode* root) {
-        int maxDia =0;
-        helper(root,maxDia);
-        return maxDia;
+        int res = INT_MIN;
+        solve(root,res);
+        return res-1;
     }
 };
