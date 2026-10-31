@@ -11,9 +11,9 @@ public:
         for(int i=1;i<n;i++){
             vector <int> curr;
             curr = intervals[i];
-            if(curr[0]<=result[result.size()-1][1]){
-                result[result.size()-1][0]=min(curr[0],result[result.size()-1][0]);
-                result[result.size()-1][1]=max(curr[1],result[result.size()-1][1]);
+            if(curr[0]<=result.back()[1]){
+                result.back()[0]=min(curr[0],result.back()[0]);
+                result.back()[1]=max(curr[1],result.back()[1]);
             }
             else
             {
