@@ -4,9 +4,10 @@ public:
         return a[0]<b[0];
     }
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
-        sort(intervals.begin(),intervals.end(),cmp);
         vector <vector <int>> result;
         int n = intervals.size();
+        if(n==0) return result;
+        sort(intervals.begin(),intervals.end(),cmp); 
         result.push_back(intervals[0]);
         for(int i=1;i<n;i++){
             vector <int> curr;
