@@ -123,7 +123,9 @@ public:
                 s[node]=c;
                 updatesegtree(tin[node],charvalue,0,0,2*n-1);
                 updatesegtree(tout[node],charvalue,0,0,2*n-1);
-            }else{
+            }
+            else
+            {
                 int u,v;
                 ss>>u>>v;
                 int lcanode = getlca(u,v);
