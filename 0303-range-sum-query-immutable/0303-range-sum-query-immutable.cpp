@@ -7,7 +7,12 @@ public:
             arr[i]+=arr[i-1];
         }
     }
+    void fastio(){
+        ios::sync_with_stdio(false);
+        cin.tie(NULL);
+    }
     int sumRange(int left, int right) {
+        fastio();
         if(left==0) return arr[right];
         return arr[right]-arr[left-1];
     }
